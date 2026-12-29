@@ -9,6 +9,28 @@
 @media(max-width:390px){.hero h1{font-size:70px}.hero-topline{font-size:6px}.collection-card,.collection-card--large,.collection-card--small,.collection-card--wide{height:470px}.collection-bottom h3{font-size:53px}.collection-meta{font-size:6px}.intro-visual{height:350px}.gallery-panel{height:360px}.gallery-panel-info h3{font-size:48px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.hero-image{animation:none}.custom-cursor{display:none}}
 
+/* Editorial museum type hierarchy. */
+:root{--display-font:'Cinzel',serif;--editorial-font:'EB Garamond',serif}
+.hero h1,.intro h2,.collections h2,.collection-bottom h3,.gallery-heading h2,.gallery-panel-info h3,.quote-content h2{font-family:var(--display-font);font-weight:600;letter-spacing:-.025em}
+.hero h1{line-height:.82;letter-spacing:-.045em}
+.hero-topline{top:42px}
+.hero h1 .hero-word,.intro h2 em,.collections h2 em,.gallery-heading h2 em,.quote-content h2 em{font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic}
+.hero-description,.intro-copy,.collections-heading>p,.collection-bottom p,.gallery-panel-info p,.museum-copy>p:not(.eyebrow),.corridor-heading>p:not(.eyebrow),.forgotten-copy>p:not(.eyebrow){font-family:var(--editorial-font);font-size:clamp(15px,1.15vw,18px);line-height:1.55;letter-spacing:.01em}
+.eyebrow,.hero-kicker,.section-index,.nav-links a,.nav-enter,.mobile-enter,.hero-cta,.text-link,.collection-meta,.collection-explore,.gallery-count,.gallery-panel-info>span,.gallery-panel-mark,.gallery-progress,.footer-label,.back-top,.footer-bottom,.museum-canvas-label,.corridor-canvas>span,.forgotten-canvas>span{font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:.16em}
+.navbar .brand{font-family:var(--display-font);font-weight:600;letter-spacing:.14em}
+.nav-links a,.nav-enter,.mobile-enter{font-size:10px;letter-spacing:.14em}
+.museum-copy h2,.corridor-heading h2,.forgotten-copy h2{font-family:var(--display-font);font-weight:600;letter-spacing:-.035em}
+.museum-copy h2{font-size:clamp(50px,5.25vw,78px);max-width:100%;}
+.museum-copy h2 em,.corridor-heading h2 em,.forgotten-copy h2 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500}
+.artifact-panel,.forgotten-panel{padding:28px 26px 25px}
+.artifact-panel h3,.forgotten-panel h3{font-family:var(--display-font);font-weight:600;line-height:1.05;letter-spacing:.015em}
+.artifact-panel p:not(.eyebrow),.forgotten-panel p:not(.eyebrow){font-family:var(--editorial-font);font-size:16px;line-height:1.45;color:#c8c0b4}
+.artifact-panel>span,.forgotten-panel small{display:block;margin-top:18px;font-family:'DM Sans',sans-serif;line-height:1.4}
+.artifact-panel button,.forgotten-panel button{font-family:'DM Sans',sans-serif;line-height:1}
+.footer-statement{font-family:var(--display-font);font-weight:500;line-height:1}
+@media(max-width:760px){.hero h1,.intro h2,.collections h2,.collection-bottom h3,.gallery-heading h2,.gallery-panel-info h3,.quote-content h2{letter-spacing:-.03em}.hero-description,.intro-copy,.collections-heading>p,.collection-bottom p,.gallery-panel-info p,.museum-copy>p:not(.eyebrow),.corridor-heading>p:not(.eyebrow),.forgotten-copy>p:not(.eyebrow){font-size:15px;line-height:1.5}.artifact-panel,.forgotten-panel{padding:24px 21px 22px}.artifact-panel h3,.forgotten-panel h3{font-size:30px}}
+@media(max-width:760px){.hero-topline{top:58px}.museum-copy h2{font-size:clamp(52px,13vw,75px)}}
+
 /* Cinematic layers: additive atmosphere for the approved visual system. */
 .intro{position:relative;isolation:isolate;background:linear-gradient(180deg,#090909 0%,#0e0d0b 45%,#12100d 100%)}
 .intro:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.55;background:radial-gradient(ellipse at 50% 0%,rgba(184,154,105,.12),transparent 48%),linear-gradient(90deg,transparent 0 14%,rgba(241,235,221,.035) 14.1% 14.2%,transparent 14.3% 85.7%,rgba(241,235,221,.035) 85.8% 85.9%,transparent 86%)}
