@@ -1,6 +1,3 @@
-node_modules/
+public/models/passage/decorations/2005.52_grave_stele_relief.glb
 dist/
-.env
-.env.*
-!.env.example
-*.log
+node_modules/
