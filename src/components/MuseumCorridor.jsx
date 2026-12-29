@@ -70,7 +70,7 @@ function CorridorArchitecture() {
     {[-2, -8, -14, -20, -26].map((z) => <mesh key={`light-${z}`} position={[0, 5.25, z]}><boxGeometry args={[2.4, .035, .12]} /><meshStandardMaterial color="#8d6742" emissive="#8d6742" emissiveIntensity={.32} roughness={.6} /></mesh>)}
     <mesh position={[0, 2.8, -28]}><boxGeometry args={[5.2, 4.4, .12]} /><meshStandardMaterial color="#1b1815" roughness={.86} /></mesh>
     <mesh position={[0, 2.8, -27.9]}><boxGeometry args={[3.6, 3.05, .05]} /><meshStandardMaterial color="#0d0c0b" roughness={.9} /></mesh>
-    <mesh position={[0, 4.4, -27.82]}><boxGeometry args={[3.8, .08, .06]} /><meshStandardMaterial color={bronze} emissive={bronze} emissiveIntensity={.2} metalness={.35} roughness={.5} /></mesh><PassageAssets />
+    <mesh position={[0, 4.4, -27.82]}><boxGeometry args={[3.8, .08, .06]} /><meshStandardMaterial color={bronze} emissive={bronze} emissiveIntensity={.2} metalness={.35} roughness={.5} /></mesh>
   </>
 }
 
