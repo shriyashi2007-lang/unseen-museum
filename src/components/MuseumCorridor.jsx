@@ -1,10 +1,13 @@
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, useGLTF, useTexture } from '@react-three/drei'
+import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'
 import * as THREE from 'three'
 
 const bronze = '#8c6843'
 const stone = '#292522'
+const passageStage3Enabled = false
+const sharedKTX2Loader = new KTX2Loader().setTranscoderPath('/basis/')
 
 const passageAssets = {
   colonnade: '/models/passage/architecture/ruined-colonnade-v1-lod0.glb',
@@ -17,7 +20,12 @@ const passageAssets = {
 }
 
 function PassageAsset({ path, position, maxHeight = 4, rotation = [0, 0, 0], scale = 1 }) {
-  const { scene } = useGLTF(path)
+  const { gl } = useThree()
+  const extendLoader = useCallback((loader) => {
+    sharedKTX2Loader.detectSupport(gl)
+    loader.setKTX2Loader(sharedKTX2Loader)
+  }, [gl])
+  const { scene } = useGLTF(path, true, true, extendLoader)
   const group = useRef()
   const object = useMemo(() => scene.clone(), [scene])
   useLayoutEffect(() => { const box = new THREE.Box3().setFromObject(object); const size = box.getSize(new THREE.Vector3()); const center = box.getCenter(new THREE.Vector3()); const factor = (maxHeight / Math.max(size.y, .001)) * scale; group.current.scale.setScalar(factor); group.current.position.set(-center.x * factor, -box.min.y * factor, -center.z * factor) }, [object, maxHeight, scale])
@@ -32,7 +40,7 @@ function PassageAssets() {
     {stage >= 1 && <PassageAsset path={passageAssets.beam} position={[0, 3.9, -13]} maxHeight={1.5} scale={3.4} />}
     {stage >= 1 && [-1, 1].map(side => <PassageAsset key={`col-${side}`} path={passageAssets.colonnade} position={[side * 4.9, 0, -12]} maxHeight={5.2} scale={.8} rotation={[0, side < 0 ? Math.PI : 0, 0]} />)}
     {stage >= 2 && [-1, 1].map(side => <PassageAsset key={`relief-${side}`} path={side < 0 ? passageAssets.reliefAlt : passageAssets.relief} position={[side * 5.55, 1.2, -17]} maxHeight={2.4} scale={.7} rotation={[0, side < 0 ? Math.PI / 2 : -Math.PI / 2, 0]} />)}
-    {stage >= 3 && [-1, 1].map(side => <group key={`light-${side}`} position={[side * 5.35, 2.7, -16]}><PassageAsset path={passageAssets.sconce} position={[0, 0, 0]} maxHeight={.75} scale={.5} rotation={[0, side < 0 ? Math.PI / 2 : -Math.PI / 2, 0]} /><pointLight color="#d19a5d" intensity={.6} distance={3.5} /></group>)}
+    {passageStage3Enabled && stage >= 3 && [-1, 1].map(side => <group key={`light-${side}`} position={[side * 5.35, 2.7, -16]}><PassageAsset path={passageAssets.sconce} position={[0, 0, 0]} maxHeight={.75} scale={.5} rotation={[0, side < 0 ? Math.PI / 2 : -Math.PI / 2, 0]} /><pointLight color="#d19a5d" intensity={.6} distance={3.5} /></group>)}
   </Suspense>
 }
 
