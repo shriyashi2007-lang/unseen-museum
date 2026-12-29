@@ -8,6 +8,8 @@ import QuoteSection from './components/QuoteSection'
 import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
 import MuseumEntrance from './components/MuseumEntrance'
+import MuseumCorridor from './components/MuseumCorridor'
+import MuseumForgotten from './components/MuseumForgotten'
 import useLenis from './hooks/useLenis'
 import { initScrollAnimations } from './animations/scrollAnimations'
 
@@ -23,6 +25,8 @@ export default function App() {
     <main>
       <Hero />
       <MuseumEntrance />
+      <MuseumCorridor />
+      <MuseumForgotten />
       <Intro />
       <Collections />
       <HorizontalGallery />
