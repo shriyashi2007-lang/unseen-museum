@@ -25,12 +25,14 @@ function PassageAsset({ path, position, maxHeight = 4, rotation = [0, 0, 0], sca
 }
 
 function PassageAssets() {
+  const [stage, setStage] = useState(0)
+  useEffect(() => { const timers = [setTimeout(() => setStage(1), 250), setTimeout(() => setStage(2), 900), setTimeout(() => setStage(3), 1700)]; return () => timers.forEach(clearTimeout) }, [])
   return <Suspense fallback={null}>
     <PassageAsset path={passageAssets.arch} position={[0, 0, -31]} maxHeight={5.4} scale={1.1} />
-    <PassageAsset path={passageAssets.beam} position={[0, 3.9, -13]} maxHeight={1.5} scale={3.4} />
-    {[-1, 1].map(side => <PassageAsset key={`col-${side}`} path={passageAssets.colonnade} position={[side * 4.9, 0, -12]} maxHeight={5.2} scale={.8} rotation={[0, side < 0 ? Math.PI : 0, 0]} />)}
-    {[-1, 1].map(side => <PassageAsset key={`relief-${side}`} path={side < 0 ? passageAssets.reliefAlt : passageAssets.relief} position={[side * 5.55, 1.2, -17]} maxHeight={2.4} scale={.7} rotation={[0, side < 0 ? Math.PI / 2 : -Math.PI / 2, 0]} />)}
-    {[-1, 1].map(side => <group key={`light-${side}`} position={[side * 5.35, 2.7, -16]}><PassageAsset path={passageAssets.sconce} position={[0, 0, 0]} maxHeight={.75} scale={.5} rotation={[0, side < 0 ? Math.PI / 2 : -Math.PI / 2, 0]} /><pointLight color="#d19a5d" intensity={.6} distance={3.5} /></group>)}
+    {stage >= 1 && <PassageAsset path={passageAssets.beam} position={[0, 3.9, -13]} maxHeight={1.5} scale={3.4} />}
+    {stage >= 1 && [-1, 1].map(side => <PassageAsset key={`col-${side}`} path={passageAssets.colonnade} position={[side * 4.9, 0, -12]} maxHeight={5.2} scale={.8} rotation={[0, side < 0 ? Math.PI : 0, 0]} />)}
+    {stage >= 2 && [-1, 1].map(side => <PassageAsset key={`relief-${side}`} path={side < 0 ? passageAssets.reliefAlt : passageAssets.relief} position={[side * 5.55, 1.2, -17]} maxHeight={2.4} scale={.7} rotation={[0, side < 0 ? Math.PI / 2 : -Math.PI / 2, 0]} />)}
+    {stage >= 3 && [-1, 1].map(side => <group key={`light-${side}`} position={[side * 5.35, 2.7, -16]}><PassageAsset path={passageAssets.sconce} position={[0, 0, 0]} maxHeight={.75} scale={.5} rotation={[0, side < 0 ? Math.PI / 2 : -Math.PI / 2, 0]} /><pointLight color="#d19a5d" intensity={.6} distance={3.5} /></group>)}
   </Suspense>
 }
 
@@ -70,7 +72,7 @@ function CorridorArchitecture() {
     {[-2, -8, -14, -20, -26].map((z) => <mesh key={`light-${z}`} position={[0, 5.25, z]}><boxGeometry args={[2.4, .035, .12]} /><meshStandardMaterial color="#8d6742" emissive="#8d6742" emissiveIntensity={.32} roughness={.6} /></mesh>)}
     <mesh position={[0, 2.8, -28]}><boxGeometry args={[5.2, 4.4, .12]} /><meshStandardMaterial color="#1b1815" roughness={.86} /></mesh>
     <mesh position={[0, 2.8, -27.9]}><boxGeometry args={[3.6, 3.05, .05]} /><meshStandardMaterial color="#0d0c0b" roughness={.9} /></mesh>
-    <mesh position={[0, 4.4, -27.82]}><boxGeometry args={[3.8, .08, .06]} /><meshStandardMaterial color={bronze} emissive={bronze} emissiveIntensity={.2} metalness={.35} roughness={.5} /></mesh>
+    <mesh position={[0, 4.4, -27.82]}><boxGeometry args={[3.8, .08, .06]} /><meshStandardMaterial color={bronze} emissive={bronze} emissiveIntensity={.2} metalness={.35} roughness={.5} /></mesh><PassageAssets />
   </>
 }
 
