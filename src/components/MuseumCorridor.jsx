@@ -4,11 +4,12 @@ import { ContactShadows, useGLTF, useTexture } from '@react-three/drei'
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'
 import * as THREE from 'three'
 import MuseumProgressBridge from './MuseumProgressBridge'
+import useSharedCameraControl from '../camera/useSharedCameraControl'
 
 const bronze = '#8c6843'
 const stone = '#292522'
 const passageStage3Enabled = false
-const sharedKTX2Loader = new KTX2Loader().setTranscoderPath('/basis/')
+export const sharedKTX2Loader = new KTX2Loader().setTranscoderPath('/basis/')
 
 const passageAssets = {
   colonnade: '/models/passage/architecture/ruined-colonnade-v1-lod0.glb',
@@ -87,8 +88,10 @@ function CorridorArchitecture() {
 
 function CorridorCamera({ progress }) {
   const { camera } = useThree()
+  const cameraControl = useSharedCameraControl('corridor')
   const target = useRef(new THREE.Vector3())
   useFrame(() => {
+    if (!cameraControl.canWrite()) return
     const p = THREE.MathUtils.smoothstep(progress, 0, 1)
     target.current.set(0, 2.55, 4.8 - p * 24)
     camera.position.lerp(target.current, .045)

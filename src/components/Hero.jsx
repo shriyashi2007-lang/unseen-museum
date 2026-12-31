@@ -1,12 +1,14 @@
 import { useEffect } from 'react'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
+import HeroSculpture from './HeroSculpture'
 
 export default function Hero() {
   const reduce = useReducedMotion()
   useEffect(() => { document.body.classList.add('intro-ready'); return () => document.body.classList.remove('intro-ready') }, [])
   const reveal = reduce ? {} : { initial: { y: 70, opacity: 0 }, animate: { y: 0, opacity: 1 }, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
   return <section className="hero" id="top">
+    <HeroSculpture />
     <div className="hero-image" />
     <div className="hero-grain" />
     <div className="hero-topline"><span>INSTITUTION Nº 001 — EST. BEYOND TIME</span><span>AN ARCHIVE OF THE UNEXPLAINED</span></div>
