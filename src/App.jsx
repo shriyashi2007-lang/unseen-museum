@@ -12,6 +12,19 @@ import MuseumCorridor from './components/MuseumCorridor'
 import MuseumForgotten from './components/MuseumForgotten'
 import useLenis from './hooks/useLenis'
 import { initScrollAnimations } from './animations/scrollAnimations'
+import FloatingMuseumNav from './components/FloatingMuseumNav'
+import MuseumAudioGuide from './components/MuseumAudioGuide'
+import MuseumOpening from './components/MuseumOpening'
+import MuseumLoadingOverlay from './components/MuseumLoadingOverlay'
+import MuseumFloorMap from './components/MuseumFloorMap'
+import VisitorCollection from './components/VisitorCollection'
+import MuseumAchievements from './components/MuseumAchievements'
+import MuseumSearch from './components/MuseumSearch'
+import ArtifactComparison from './components/ArtifactComparison'
+import MuseumPhotography from './components/MuseumPhotography'
+import MuseumAmbientAudio from './components/MuseumAmbientAudio'
+import MuseumTimeline from './components/MuseumTimeline'
+import MuseumCinematicMode from './components/MuseumCinematicMode'
 
 export default function App() {
   useLenis()
@@ -20,8 +33,21 @@ export default function App() {
     return cleanup
   }, [])
   return <>
+    <MuseumOpening />
+    <MuseumLoadingOverlay />
+    <MuseumFloorMap />
+    <VisitorCollection />
+    <MuseumAchievements />
+    <MuseumSearch />
+    <ArtifactComparison />
+    <MuseumPhotography />
+    <MuseumAmbientAudio />
+    <MuseumTimeline />
+    <MuseumCinematicMode />
     <CustomCursor />
     <Navbar />
+    <FloatingMuseumNav />
+    <MuseumAudioGuide />
     <main>
       <Hero />
       <MuseumEntrance />
