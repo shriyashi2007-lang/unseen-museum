@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, useGLTF, useTexture } from '@react-three/drei'
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'
 import * as THREE from 'three'
+import MuseumProgressBridge from './MuseumProgressBridge'
 
 const bronze = '#8c6843'
 const stone = '#292522'
@@ -89,7 +90,7 @@ function CorridorCamera({ progress }) {
   const target = useRef(new THREE.Vector3())
   useFrame(() => {
     const p = THREE.MathUtils.smoothstep(progress, 0, 1)
-    target.current.set(0, 2.55, 4.8 - p * 18)
+    target.current.set(0, 2.55, 4.8 - p * 24)
     camera.position.lerp(target.current, .045)
     camera.lookAt(0, 2.35, camera.position.z - 9)
   })
@@ -97,7 +98,7 @@ function CorridorCamera({ progress }) {
 }
 
 function CorridorScene({ progress }) {
-  return <><color attach="background" args={['#080807']} /><fog attach="fog" args={['#080807', 13, 36]} />
+  return <><MuseumProgressBridge environment="passage" /><color attach="background" args={['#080807']} /><fog attach="fog" args={['#080807', 13, 36]} />
     <ambientLight intensity={.34} /><hemisphereLight intensity={.26} color="#b99a72" groundColor="#090807" />
     <spotLight castShadow position={[0, 5, 1]} angle={.45} penumbra={.85} intensity={4.2} distance={15} color="#c18b52" />
     <spotLight castShadow position={[0, 5, -18]} angle={.4} penumbra={.9} intensity={3.4} distance={14} color="#a8794c" />
@@ -117,6 +118,6 @@ export default function MuseumCorridor() {
     const update = () => { if (!section.current) return; const rect = section.current.getBoundingClientRect(); setProgress(THREE.MathUtils.clamp((window.innerHeight - rect.top) / (rect.height + window.innerHeight), 0, 1)) }
     update(); window.addEventListener('scroll', update, { passive: true }); return () => { observer.disconnect(); window.removeEventListener('scroll', update) }
   }, [])
-  return <section className="museum-corridor" ref={section} id="corridor" aria-label="Interactive 3D museum corridor"><div className="corridor-heading"><p className="eyebrow">02 — THE PASSAGE</p><h2>THE ARCHIVE<br /><em>BEYOND THE HALL.</em></h2><p>Walk slowly into the collection. The architecture remembers every visitor.</p></div><div className="corridor-canvas">{visible && <Canvas frameloop="demand" shadows dpr={1} performance={{ min: 0.5 }} gl={{ antialias: false, powerPreference: 'high-performance' }} camera={{ position: [0, 2.55, 4.8], fov: 38 }} onCreated={({ gl }) => { gl.setClearColor('#080807', 1); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15; gl.outputColorSpace = THREE.SRGBColorSpace }}><CorridorScene progress={progress} /></Canvas>}<span>LIVE ARCHITECTURAL STUDY / Nº 002</span></div></section>
+  return <section className="museum-corridor" ref={section} id="corridor" aria-label="Interactive 3D museum corridor"><div className="corridor-heading"><p className="eyebrow">02 — THE PASSAGE</p><h2>THE ARCHIVE<br /><em>BEYOND THE HALL.</em></h2><p>Walk slowly into the collection. The architecture remembers every visitor.</p></div><div className="corridor-canvas">{visible && <Canvas frameloop="demand" shadows dpr={1} performance={{ min: 0.5 }} gl={{ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true }} camera={{ position: [0, 2.55, 4.8], fov: 38 }} onCreated={({ gl }) => { gl.setClearColor('#080807', 1); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.15; gl.outputColorSpace = THREE.SRGBColorSpace }}><CorridorScene progress={progress} /></Canvas>}<span>LIVE ARCHITECTURAL STUDY / Nº 002</span></div></section>
 }
 
